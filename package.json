@@ -1,0 +1,20 @@
+{
+  "name": "pan-zoom",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun --filter @roprgm/pan-zoom-docs dev",
+    "build": "bun run --sequential --workspaces build",
+    "test": "bun --filter @roprgm/pan-zoom test",
+    "typecheck": "bun run --parallel --workspaces typecheck"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.0",
+    "typescript": "^5.9.2"
+  }
+}

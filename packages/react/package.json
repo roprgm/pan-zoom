@@ -1,0 +1,48 @@
+{
+  "name": "@roprgm/pan-zoom",
+  "version": "0.1.0",
+  "description": "Natural pan and zoom interactions for any bounded React content",
+  "keywords": [
+    "pan",
+    "zoom",
+    "react",
+    "gestures",
+    "pointer-events"
+  ],
+  "homepage": "https://github.com/roprgm/pan-zoom#readme",
+  "bugs": {
+    "url": "https://github.com/roprgm/pan-zoom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/roprgm/pan-zoom.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "bun run build:js && bun run build:types",
+    "build:js": "bun build ./src/index.ts --outdir ./dist --target browser --format esm --production --external react --external react/jsx-runtime --external react/jsx-dev-runtime",
+    "build:types": "tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.10",
+    "react": "^19.1.1"
+  }
+}
